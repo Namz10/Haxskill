@@ -1,7 +1,7 @@
 {
   "name": "haxskill",
   "version": "0.1.0",
-  "description": "Install the Haxskill hackathon planning agent skill across coding agents.",
+  "description": "A cross-agent skill for hackathon planning, ideation, and submissions.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
@@ -14,11 +14,7 @@
     "SKILL.md",
     "references/",
     "examples/",
-    "assets/haxskill-logo.png",
-    "cli/index.js",
-    "README.md",
-    "LICENSE",
-    "Haxskill-spec.md"
+    "cli/index.js"
   ],
   "repository": {
     "type": "git",

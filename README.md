@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/haxskill-logo.png" alt="Haxskill mascot: a purple-haired developer with headphones and a laptop" width="190">
+  <img src="https://raw.githubusercontent.com/Namz10/Haxskill/main/assets/haxskill-logo.png" alt="Haxskill mascot: a purple-haired developer with headphones and a laptop" width="190">
 </p>
 
 <h1 align="center">Haxskill</h1>
 
 <p align="center">Less hackathon admin. Better ideas. More time to build.</p>
 
-<p align="center"><strong>A reusable skill for planning, ideating, and preparing online hackathon submissions.</strong></p>
+<p align="center"><strong>A cross-agent skill that helps hackathon teams plan, ideate, and prepare submissions.</strong></p>
 
 <p align="center">
   <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-8054C7"></a>
@@ -15,144 +15,101 @@
 
 ---
 
-Haxskill is a **coding-agent skill**: a set of reusable instructions that an AI coding agent can load when a hackathon-related request comes up. It helps turn an event page into a clear plan, supports evidence-grounded idea generation, then stays quiet while the team builds.
+## What is Haxskill?
 
-## What Haxskill helps with
+Haxskill is a reusable set of instructions for AI coding agents. Give it a hackathon page and it helps organize the event details, team plan, idea exploration, and submission work so the team can focus on building.
 
-- Collect event rules from a hackathon URL into `hackathon.json`.
-- Prepare `HACKATHON_PLAN.md` with round deadlines, realistic buffers, sponsor requirements, and submission work.
-- Make team decisions visible early: roles, availability, demo machine and recorder, and voiceover.
-- Research current needs and develop sponsor-aware ideas that fit the judging rubric.
-- Prepare a README, demo script, social drafts, form answers, and final checklist when the team asks.
+It is a co-pilot, not a project manager. The team can skip optional steps, chooses its own idea and owners, and gets no repeated reminders while actively building.
 
-The flow is suggestive and skippable. Haxskill does not assign people, interrupt active coding with repeated reminders, or submit or publish anything for the team.
+## What it helps with
 
-## Try it from this repository
+- Collect event rules, sponsor requirements, judging criteria, round deadlines, and submission requirements from the event page.
+- Save the structured details in `hackathon.json` and prepare a readable `HACKATHON_PLAN.md` for the team to review.
+- Make team coordination visible early, including roles, availability, demo machine and recorder, voiceover, and time buffers.
+- Research current real-world needs and suggest sponsor-aware ideas that fit the judging rubric.
+- When asked, prepare the README, demo script, social drafts, form answers, and a final submission checklist.
 
-You can try the installer before publishing the npm package. From the repository folder, preview a project-level Codex installation in a separate sandbox directory:
+## Install
 
-```sh
-node cli/index.js install --agent codex --project --dir ./haxskill-sandbox --dry-run
-```
-
-The preview lists the files and destination without writing anything. If the paths look right, run it again without `--dry-run`:
-
-```sh
-node cli/index.js install --agent codex --project --dir ./haxskill-sandbox
-```
-
-It creates `haxskill-sandbox/.agents/skills/haxskill/` with the skill and its reference files. Open that folder in your coding agent (or point Codex at the sandbox), then ask something like: "I'm joining this hackathon; here is the event URL: [paste URL]." The skill does its work only after a relevant request; installation does not start a hackathon workflow.
-
-When you finish trying it, you can remove the `haxskill-sandbox` directory.
-
-## Install after npm publishing
-
-Once Haxskill is published to npm, run this from the project where you want the skill:
+You need Node.js 18 or newer and npm. From your project folder, run:
 
 ```sh
 npx haxskill install
 ```
 
-The installer asks which agent and scope to use. It needs Node.js 18 or newer and npm. These commands skip the prompts:
+The installer asks which coding agent to use and whether to install for the current project or your user account.
+
+You can also choose directly:
 
 ```sh
-# Project-level install for Codex
+# Install for Codex in this project
 npx haxskill install --agent codex --project
 
-# Personal install for Claude Code and Cursor
+# Install for Claude Code and Cursor across your projects
 npx haxskill install --agent claude-code,cursor --global
 
-# Install for every supported agent; shared locations are written only once
-npx haxskill install --agent all --project
-
-# Preview only
+# Preview the install paths without writing files
 npx haxskill install --agent codex --project --dry-run
 ```
 
-If an existing Haxskill file has different contents, the installer stops and shows the conflict. Inspect it first; add `--force` only if you want Haxskill's own file replaced. Other files in that skill folder are left alone. `--dir <path>` chooses a project root other than the current folder. See `node cli/index.js --help` or `npx haxskill install --help` for the full list.
+If a Haxskill file already exists with different contents, the installer shows the conflict and stops. Review the file before using `--force` to replace Haxskill's files. Other files in the skill folder are left alone.
 
-## Install from GitHub with `skills`
+## Use Haxskill
 
-There is a second install route that does not use the npm package. After the repository changes have been pushed to GitHub, use the community Agent Skills CLI:
+After installing, ask your coding agent for help with a hackathon and share its URL. For example:
 
-```sh
-npx skills add Namz10/Haxskill
-```
+> I'm joining this hackathon. Here is the event page: [paste the URL]
 
-That CLI downloads the skill from the GitHub repository and prompts for supported agent and install scope. To choose them directly, for example:
+Haxskill explains the workflow, gathers event details, and prepares the plan for team review. After the team approves the event details and schedule, it offers optional idea generation or a skip to building.
 
-```sh
-npx skills add Namz10/Haxskill --agent codex --global
-```
+When the team is ready to submit, ask for submission preparation. The skill uses the active round's requirements to make a checklist and draft the materials the team needs.
 
-`npx haxskill install` is Haxskill's own installer. `npx skills add` is another tool that knows how to fetch skills from GitHub and install them into supported agents. Neither command runs the skill's hackathon workflow.
+The install command only puts the skill files in place; it does not start the workflow. The coding agent needs web access to research event details and permission to write files in the project. If web search is unavailable, Haxskill says so before presenting ideas that have not been checked against current information.
 
-## How it works in a coding agent
+## How the workflow works
 
-1. **Install:** the CLI copies `SKILL.md`, `references/`, and `examples/` into the selected agent's skill folder.
-2. **Discover:** the coding agent sees the skill's name and description. When a request matches, the agent loads the instructions in `SKILL.md`.
-3. **Use on request:** Haxskill asks for the event URL if needed, researches event details with the agent's available web tools, and creates or updates the event files in the project.
-4. **Continue by phase:** after the team approves the plan, it offers ideation or a skip to building. During active coding it stays quiet. When asked, it prepares submission materials.
+1. **Set up and review:** extract the event rules and prepare a deadline-oriented plan with realistic buffers. The team reviews the facts and schedule once.
+2. **Ideate (optional):** research current needs, filter obvious approaches, and suggest rubric-aligned ideas grounded in sponsor requirements.
+3. **Build:** stay quiet while the team codes; refer to event details when asked.
+4. **Prepare submission:** help with the active round's README, demo, social posts, form answers, and final checklist when asked.
 
-The skill itself is a guided prompt, not an autonomous application. For event research, the chosen coding agent needs web access; for `hackathon.json` and `HACKATHON_PLAN.md`, it needs permission to write in the project. If it has no web search, Haxskill must tell the developer before offering ideas that haven't been live-verified.
+Haxskill does not assign team members, publish posts, submit forms, contact organizers, or run in the background.
+
+## Supported coding agents
+
+| Agent | Installer ID |
+| --- | --- |
+| Claude Code | `claude-code` |
+| Codex | `codex` |
+| Cursor | `cursor` |
+| Antigravity | `antigravity` |
+| T3 Code | `t3-code` |
+| OpenCode | `opencode` |
+| Zed | `zed` |
+| Windsurf | `windsurf` |
+| Cline | `cline` |
+| GitHub Copilot | `github-copilot` |
+
+Use `--agent all` to install for all supported agents. The CLI uses each agent's skill directory; some agents share the standard `.agents/skills` directory.
 
 ## Installer options
 
-| Option | Plain-language meaning |
+| Option | What it does |
 | --- | --- |
-| `--agent codex` | Choose which coding agent should receive Haxskill. Use `--agent all` for every supported agent. |
-| `--project` | Install in this project so the skill can travel with the repo. This is the default. |
-| `--global` | Install in your user account so it is available across projects. |
-| `--dir <path>` | Install at a different project folder. Use with `--project`. |
-| `--dry-run` | Show what would happen without writing files. |
+| `--agent <id[,id...]>` | Choose one or more agents. Use `all` for every supported agent. |
+| `--project` | Install in the current project. This is the default. |
+| `--global` | Install in your user account for use across projects. |
+| `--dir <path>` | Choose a different project folder; use with `--project`. |
+| `--dry-run` | Show what would be installed without writing files. |
 | `--force` | Replace conflicting Haxskill files after you review them. |
-| `agents` | Print supported agent IDs and their skill locations. |
+| `agents` | List the supported agent IDs and install locations. |
 
-### Supported agents
+## During install and use
 
-| Agent ID | Project folder | User folder |
-| --- | --- | --- |
-| `claude-code` | `.claude/skills/haxskill` | `~/.claude/skills/haxskill` |
-| `codex` | `.agents/skills/haxskill` | `~/.agents/skills/haxskill` |
-| `cursor` | `.agents/skills/haxskill` | `~/.cursor/skills/haxskill` |
-| `antigravity` | `.agents/skills/haxskill` | `~/.gemini/config/skills/haxskill` |
-| `t3-code` | `.agents/skills/haxskill` | `~/.agents/skills/haxskill` |
-| `opencode` | `.opencode/skills/haxskill` | `~/.config/opencode/skills/haxskill` |
-| `zed` | `.agents/skills/haxskill` | `~/.agents/skills/haxskill` |
-| `windsurf` | `.windsurf/skills/haxskill` | `~/.codeium/windsurf/skills/haxskill` |
-| `cline` | `.agents/skills/haxskill` | `~/.agents/skills/haxskill` |
-| `github-copilot` | `.github/skills/haxskill` | `~/.copilot/skills/haxskill` |
+The installer places Haxskill's instructions, schema, and example in the selected agent's skill folder. It does not start a background service or begin a hackathon workflow. When you ask for help, your coding agent loads the skill instructions and uses its available web and project-file tools to do the requested work.
 
-Agent skill folders can change over time. If an agent does not find Haxskill, check that agent's current skill-location documentation.
-
-## Repository map
-
-```text
-Haxskill/
-|-- SKILL.md                         # Instructions loaded by the coding agent
-|-- references/schema.md             # Shape and rules for hackathon.json
-|-- examples/example-hackathon.json  # Fictional format example
-|-- assets/haxskill-logo.png         # README mascot logo
-|-- cli/index.js                     # Cross-platform installer
-|-- package.json                     # npm name, version, and command mapping
-|-- README.md                        # Human guide
-|-- LICENSE
-`-- Haxskill-spec.md                 # Product requirements
-```
-
-## Publishing to npm
-
-The npm package is prepared in `package.json`, but is not published yet. I checked the public npm registry on 2026-11-30; `haxskill` returned “not found” then, so it appeared available at that time. Check again before publishing because another person could claim it.
-
-1. Push the project to GitHub. That makes the `npx skills add Namz10/Haxskill` route use the latest committed files.
-2. Create or sign in to your npm account and verify the account email. The package name is unscoped and public.
-3. From the repository root, inspect the exact package contents with `npm pack --dry-run`.
-4. Sign in in the terminal with `npm login`.
-5. Publish the current version with `npm publish`.
-6. On another machine, run `npx haxskill install --agent codex --project`.
-
-The `bin` entry in `package.json` tells npm to expose `cli/index.js` as the `haxskill` command. `npx` downloads the package from npm when it is not already available locally, then runs that command. Use lowercase `haxskill`; the package name must match exactly. Each future release needs a new version in `package.json` before you publish it again. See npm's [unscoped package publishing guide](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/).
+Haxskill does not monitor deadlines in the background, publish posts, submit forms, or contact organizers.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Haxskill is licensed under Apache-2.0. See [LICENSE](LICENSE).
