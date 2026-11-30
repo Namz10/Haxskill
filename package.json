@@ -14,7 +14,8 @@
     "SKILL.md",
     "references/",
     "examples/",
-    "cli/index.js"
+    "cli/index.js",
+    "assets/haxskill-logo.png"
   ],
   "repository": {
     "type": "git",

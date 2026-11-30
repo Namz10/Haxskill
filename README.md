@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Namz10/Haxskill/main/assets/haxskill-logo.png" alt="Haxskill mascot: a purple-haired developer with headphones and a laptop" width="190">
+  <img src="assets/haxskill-logo.png" alt="Haxskill mascot: a purple-haired developer with headphones and a laptop" width="190">
 </p>
 
 <h1 align="center">Haxskill</h1>
