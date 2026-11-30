@@ -8,7 +8,7 @@
     "node": ">=18"
   },
   "bin": {
-    "haxskill": "./cli/index.js"
+    "haxskill": "cli/index.js"
   },
   "files": [
     "SKILL.md",
@@ -19,7 +19,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Namz10/Haxskill.git"
+    "url": "git+https://github.com/Namz10/Haxskill.git"
   },
   "homepage": "https://github.com/Namz10/Haxskill#readme",
   "bugs": {
