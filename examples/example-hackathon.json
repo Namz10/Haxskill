@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "event": {
+    "name": "Example Community Build Weekend (fictional)",
+    "url": "https://example.org/hackathon",
+    "platform": "custom",
+    "extracted_at": "2026-11-30T00:00:00Z",
+    "status": "verified"
+  },
+  "rounds": [
+    {
+      "id": "round-1",
+      "name": "Prototype submission",
+      "deadline": "2026-12-15T18:00:00+05:30",
+      "deadline_timezone": "Asia/Kolkata",
+      "deadline_source_text": "December 15, 2026 at 6:00 PM IST",
+      "deliverables": ["Working prototype", "Public repository", "Three-minute demo video"],
+      "status": "verified",
+      "source_url": "https://example.org/hackathon/rules"
+    },
+    {
+      "id": "finals",
+      "name": "Final showcase",
+      "deadline": "2027-01-10T18:00:00+05:30",
+      "deadline_timezone": "Asia/Kolkata",
+      "deadline_source_text": "January 10, 2027 at 6:00 PM IST",
+      "deliverables": ["Live presentation", "Final demo"],
+      "status": "verified",
+      "source_url": "https://example.org/hackathon/rules"
+    }
+  ],
+  "sponsor_requirements": [
+    {
+      "product": "Example Cloud API",
+      "requirement": "Use the API in a core user-facing workflow and explain its role.",
+      "mandatory": true,
+      "source_url": "https://example.org/hackathon/sponsors",
+      "status": "verified"
+    }
+  ],
+  "judging_criteria": [
+    {
+      "criterion": "Usefulness",
+      "weight": 40,
+      "source_url": "https://example.org/hackathon/judging",
+      "status": "verified"
+    },
+    {
+      "criterion": "Technical execution",
+      "weight": 35,
+      "source_url": "https://example.org/hackathon/judging",
+      "status": "verified"
+    },
+    {
+      "criterion": "Clarity of demo",
+      "weight": 25,
+      "source_url": "https://example.org/hackathon/judging",
+      "status": "verified"
+    }
+  ],
+  "submission": {
+    "repository": {
+      "requirements": ["Public repository", "Include setup instructions"],
+      "source_url": "https://example.org/hackathon/rules",
+      "status": "verified"
+    },
+    "demo": {
+      "max_duration_seconds": 180,
+      "required_topics": ["Problem", "Product walkthrough", "Sponsor API usage"],
+      "requirements": ["Upload an accessible video link"],
+      "source_url": "https://example.org/hackathon/rules",
+      "status": "verified"
+    },
+    "social_posts": [
+      {
+        "platform": "LinkedIn",
+        "handles": ["@ExampleCloud"],
+        "hashtags": ["#ExampleBuild"],
+        "requirements": ["Share the project announcement"],
+        "source_url": "https://example.org/hackathon/rules",
+        "status": "verified"
+      },
+      {
+        "platform": "X",
+        "handles": ["@ExampleCloud"],
+        "hashtags": ["#ExampleBuild"],
+        "requirements": ["Share the project announcement"],
+        "source_url": "https://example.org/hackathon/rules",
+        "status": "verified"
+      }
+    ],
+    "form_questions": ["Who is the intended user?", "How does the project use the sponsor API?"],
+    "other_requirements": []
+  },
+  "team": {
+    "members": [
+      {"name": "Asha", "role": "Frontend"},
+      {"name": "Dev", "role": "Backend"}
+    ],
+    "availability": "About 3 hours each weekday; confirm with team.",
+    "demo_machine_owner": "To be decided by the team",
+    "demo_recorder": "To be decided by the team",
+    "voiceover_plan": "To be decided: one narrator or shared narration",
+    "status": "team_provided"
+  },
+  "planning": {
+    "active_round_id": "round-1",
+    "friction_buffer_days": 2,
+    "buffer_reasons": ["integration", "internet", "tooling", "hardware"],
+    "assumptions": ["The team will confirm availability and demo ownership before recording."]
+  }
+}
